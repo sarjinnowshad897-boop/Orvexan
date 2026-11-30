@@ -6,6 +6,7 @@
   <title>Settings | Orvexan Fashion</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Oswald:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * {
@@ -237,15 +238,6 @@
         <p>Full matte black luxury storefront from top to bottom.</p>
       </button>
 
-      <!-- Option 3: Full White -->
-      <button type="button" class="theme-card" data-theme-choice="light" onclick="selectTheme('light', 'Pure White')">
-        <div class="theme-preview" style="background: #ffffff;">
-          <span class="preview-pill" style="background: #111111; color: #ffffff;">Light</span>
-        </div>
-        <h3>Pure White</h3>
-        <p>Crisp studio white canvas with high-contrast black accents.</p>
-      </button>
-    </div>
 
     <p class="status-toast" id="theme-status"></p>
   </main>
@@ -270,6 +262,11 @@
       const saved = localStorage.getItem("orvexan_theme") || "default";
       selectTheme(saved, null);
     })();
+    const savedTheme = localStorage.getItem("orvexan_theme") || "cream";
+const activeTheme = (savedTheme === "pure-white" || savedTheme === "white") ? "cream" : savedTheme;
+
+document.body.classList.remove("theme-pure-white", "theme-white");
+document.body.dataset.theme = activeTheme;
   </script>
 
 </body>

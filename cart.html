@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Orvexan Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Oswald:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      background-color: #f4f2ec;
+      color: #111111;
+      min-height: 100vh;
+    }
+
+    .cart-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 36px;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+      background-color: #f4f2ec;
+    }
+
+    .brand-wordmark {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #111111;
+      letter-spacing: -0.5px;
+      transform: scaleY(1.1);
+      display: inline-block;
+    }
+
+    .back-store-link {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #111111;
+      padding: 9px 16px;
+      border: 1px solid #111111;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .back-store-link:hover {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    .cart-container {
+      max-width: 780px;
+      margin: 44px auto;
+      padding: 0 24px 64px;
+    }
+
+    .cart-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #8c6620;
+      margin-bottom: 6px;
+    }
+
+    .cart-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 40px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .cart-account-status {
+      font-size: 13px;
+      color: #555555;
+      margin-bottom: 28px;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fbfaf7;
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .cart-card img {
+      width: 72px;
+      height: 86px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .cart-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-details h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cart-meta {
+      font-size: 13px;
+      color: #5c5952;
+      margin-bottom: 6px;
+    }
+
+    .cart-line-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #8c6620;
+    }
+
+    .cart-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #ccc7bd;
+      background: #f4f2ec;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #b02a2a;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    .cart-summary-box {
+      margin-top: 28px;
+      background: #fbfaf7;
+      border: 1px solid rgba(17, 17, 17, 0.12);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #e6c280;
+      color: #111111;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover {
+      background-color: #f0d296;
+    }
+
+    .empty-state {
+      background: #fbfaf7;
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      border-radius: 8px;
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .empty-state a {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: #111111;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    body.theme-dark,
+    body.theme-dark .cart-page-header {
+      background-color: #0d0d0d;
+      color: #f5f5f5;
+    }
+
+    body.theme-dark .brand-wordmark,
+    body.theme-dark .back-store-link {
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    body.theme-dark .cart-card,
+    body.theme-dark .cart-summary-box,
+    body.theme-dark .empty-state {
+      background-color: #161616;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    body.theme-light,
+    body.theme-light .cart-page-header {
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+    @media (max-width: 640px) {
+      .cart-page-header {
+        padding: 16px 20px;
+      }
+      .cart-card {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cart-page-header">
+    <a href="index.html" class="brand-wordmark">ORVEXAN</a>
+    <a href="index.html" class="back-store-link">&larr; Back to Store</a>
+  </header>
+
+  <main class="cart-container">
+    <p class="cart-eyebrow">Saved Bag</p>
+    <h1 class="cart-title">Your Cart</h1>
+    <p class="cart-account-status" id="cart-account-status">Checking your account...</p>
+
+    <div id="cart-items-list" class="cart-list"></div>
+    <div id="cart-summary" class="cart-summary-box" style="display: none;">
+      <div class="summary-row">
+        <span>Items Subtotal</span>
+        <span id="cart-subtotal">0 BDT</span>
+      </div>
+      <button type="button" class="checkout-btn" onclick="submitCartOrder()">Proceed to Order</button>
+    </div>
+  </main>
+
+  <script>
+    (function applyThemeOnCart() {
+      const savedTheme = localStorage.getItem("orvexan_theme");
+      if (savedTheme === "dark") document.body.classList.add("theme-dark");
+      if (savedTheme === "light") document.body.classList.add("theme-light");
+    })();
+
+    // Reads active user ID if saved by index.html auth state
+    function getCartKey() {
+      const uid = localStorage.getItem("orvexan_active_uid");
+      return uid ? `orvexan_cart_${uid}` : null;
+    }
+
+    function getCartItems() {
+      const key = getCartKey();
+      if (!key) return [];
+      try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCartItems(items) {
+      const key = getCartKey();
+      if (!key) return;
+      localStorage.setItem(key, JSON.stringify(items));
+    }
+
+    function renderCartPage() {
+      const statusEl = document.getElementById("cart-account-status");
+      const listEl = document.getElementById("cart-items-list");
+      const summaryEl = document.getElementById("cart-summary");
+      const subtotalEl = document.getElementById("cart-subtotal");
+
+      const uid = localStorage.getItem("orvexan_active_uid");
+      const email = localStorage.getItem("orvexan_active_email") || "Member";
+
+      if (!uid) {
+        statusEl.textContent = "Please sign in on the store to view your saved cart.";
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <p>You aren't signed in to an account yet.</p>
+            <a href="index.html">Go to Store &amp; Sign In</a>
+          </div>
+        `;
+        summaryEl.style.display = "none";
+        return;
+      }
+
+      statusEl.textContent = `Account: ${email}`;
+      const items = getCartItems();
+
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <p>Your cart is currently empty.</p>
+            <a href="index.html#collections">Explore Collection</a>
+          </div>
+        `;
+        summaryEl.style.display = "none";
+        return;
+      }
+
+      let subtotal = 0;
+      listEl.innerHTML = items.map((item, idx) => {
+        const imgSrc = item.image || fallbackImages[item.title] || "Hoodie.jpeg";
+        const lineTotal = item.unitPrice * item.qty;
+        subtotal += lineTotal;
+        const meta = [`Size: ${item.size}`];
+        if (item.color) meta.push(`Color: ${item.color}`);
+        return `
+          <div class="cart-card">
+            <img src="${item.image}" alt="${item.title}">
+            <div class="cart-details">
+              <h3>${item.title}</h3>
+              <p class="cart-meta">${meta.join(" · ")}</p>
+              <p class="cart-line-price">${lineTotal} BDT</p>
+            </div>
+            <div class="cart-actions">
+              <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+              <span style="font-weight:700; min-width:18px; text-align:center;">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+              <button type="button" class="remove-btn" onclick="removeItem(${idx})">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      subtotalEl.textContent = `${subtotal} BDT`;
+      summaryEl.style.display = "block";
+    }
+
+    function updateQty(index, delta) {
+      const items = getCartItems();
+      if (!items[index]) return;
+      items[index].qty += delta;
+      if (items[index].qty <= 0) items.splice(index, 1);
+      saveCartItems(items);
+      renderCartPage();
+    }
+
+    function removeItem(index) {
+      const items = getCartItems();
+      items.splice(index, 1);
+      saveCartItems(items);
+      renderCartPage();
+    }
+
+    async function submitCartOrder() {
+      const items = getCartItems();
+      if (items.length === 0) return;
+
+      const customerName = prompt("Enter your Full Name:");
+      if (!customerName) return;
+      const customerPhone = prompt("Enter your Phone Number:");
+      if (!customerPhone) return;
+      const customerAddress = prompt("Enter your Full Delivery Address:");
+      if (!customerAddress) return;
+
+      const summaryLines = items.map((item, i) =>
+        `${i + 1}. ${item.title} | Size: ${item.size}${item.color ? " | Color: " + item.color : ""} | Qty: ${item.qty} | ${item.unitPrice * item.qty} BDT`
+      ).join("\n");
+
+      const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+
+      const payload = {
+        access_key: "bbcc2bbf-c9db-46a5-8bf8-a312f0ea158b",
+        subject: `New Orvexan Cart Order (${items.length} item${items.length > 1 ? "s" : ""}) - ${customerName}`,
+        from_name: "Orvexan Fashion Storefront",
+        account_email: localStorage.getItem("orvexan_active_email") || "N/A",
+        ordered_items: summaryLines,
+        items_subtotal: `${subtotal} BDT (+ Delivery Fee)`,
+        customer_name: customerName,
+        customer_phone: customerPhone,
+        delivery_address: customerAddress
+      };
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          saveCartItems([]);
+          renderCartPage();
+          alert("Order submitted! We will contact you shortly.");
+        } else {
+          alert("Could not submit order. Please try again.");
+        }
+      } catch (e) {
+        alert("Network error submitting order.");
+      }
+    }
+
+    renderCartPage();
+    const fallbackImages = {
+        "Hoodie": "Hoodie.jpeg",
+        "Boxy Fit Henley": "Boxy-Fit-Henley.jpeg",
+        "Premium Boxy Fit Shirt": "Boxy-Fit-Shirt.jpeg",
+        "Sage Green Polo Shirt": "Sage-Green-Polo-Shirt.jpeg",
+        "White Boxy Fit Shirt": "White-Boxy-Fit-Shirt.jpeg",
+        "White Polo Shirt": "White-Polo-shirt.jpeg",
+        "Ninja Hoodie": "balaclava-ninja-hoodie.jpeg",
+        "Ferrari F1 Jacket": "ferrari-f1-jacket.jpeg",
+        "Quarter-Zip Pullover Sweatshirt": "quarter-zip-pullover-sweatshirt.jpeg",
+        "Dark Snap Buttons Hoodie": "deep-teal-hoodie.jpeg",
+        "Charcoal Collared Jacket": "charcoal-zip-jacket.jpeg"
+      };
+      const savedTheme = localStorage.getItem("orvexan_theme") || "cream";
+const activeTheme = (savedTheme === "pure-white" || savedTheme === "white") ? "cream" : savedTheme;
+
+document.body.classList.remove("theme-pure-white", "theme-white");
+document.body.dataset.theme = activeTheme;
+  </script>
+</body>
+</html>

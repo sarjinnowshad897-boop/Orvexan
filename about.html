@@ -33,12 +33,15 @@
     }
 
     .brand-title {
-      font-family: Georgia, serif;
-      font-size: 18px;
-      letter-spacing: 3px;
-      font-weight: bold;
-      color: #222222;
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
       text-decoration: none;
+      color: inherit;
+      letter-spacing: -0.5px;
+      transform: scaleY(1.1);
+      display: inline-block;
     }
 
     .header-links {
@@ -212,12 +215,128 @@
         gap: 28px;
       }
     }
+    /* === ABOUT US TEAM SECTION === */
+.team-section {
+  max-width: 1040px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.team-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9e7b3c;
+  margin-bottom: 8px;
+}
+
+.team-section h2 {
+  font-size: clamp(26px, 3.5vw, 36px);
+  font-weight: 600;
+  margin: 0 0 28px;
+  color: #111111;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 12px;
+}
+
+.team-photo {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #e8e4da;
+}
+
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.team-role {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #9e7b3c;
+  margin-bottom: 4px;
+}
+
+.team-info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: #111111;
+}
+
+.team-info p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #555555;
+  margin: 0;
+}
+
+/* Dark Theme Support */
+body.theme-dark .team-section h2,
+body[data-theme="dark"] .team-section h2,
+body.theme-dark .team-info h3,
+body[data-theme="dark"] .team-info h3 {
+  color: #f4f2ec;
+}
+
+body.theme-dark .team-card,
+body[data-theme="dark"] .team-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .team-info p,
+body[data-theme="dark"] .team-info p {
+  color: #a8a8a8;
+}
+
+/* Mobile Responsive */
+@media (max-width: 720px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .team-card {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .team-photo {
+    width: 80px;
+    height: 80px;
+  }
+}
   </style>
 </head>
 <body>
 
   <header>
-    <a href="index.html" class="brand-title">ORVEXAN FASHION</a>
+    <a href="index.html" class="brand-title">ORVEXAN</a>
 
     <div class="header-links">
       <a href="index.html#collections">Collections</a>
@@ -225,23 +344,36 @@
     </div>
   </header>
 
-  <section class="about-section">
-    <div class="about-container">
-      <div class="founder-image-box">
-        <img src="Sarjin-Nowshad.jpeg" alt="Sarjin Nowshad - Founder of Orvexan Fashion">
-      </div>
+<section class="team-section">
+  <span class="team-kicker">BEHIND THE BRAND</span>
+  <h2>Leadership &amp; Digital</h2>
 
-      <div class="founder-info">
-        <span class="section-subtitle">THE VISIONARY</span>
-        <h1>Sarjin Nowshad</h1>
-        <p class="founder-location">Founder &amp; Creative Director, Chittagong, Bangladesh</p>
-        <p class="founder-bio">
-          Orvexan Fashion was born out of a relentless pursuit of elegance and individual expression. Starting this journey at an early age in Chittagong, Sarjin Nowshad combined a passion for timeless aesthetics with modern tailoring.
-        </p>
+  <div class="team-grid">
+    <!-- Existing Founder Card -->
+    <div class="team-card">
+      <div class="team-photo">
+        <img src="Sarjin-Nowshad.jpeg" alt="Sarjin Nowshad Ayan">
+      </div>
+      <div class="team-info">
+        <span class="team-role">FOUNDER &amp; CREATIVE DIRECTOR</span>
+        <h3>Sarjin Nowshad Ayan</h3>
+        <p>Leads brand vision, garment curation, and creative direction for Orvexan.</p>
       </div>
     </div>
-  </section>
 
+    <!-- Website Manager Card -->
+    <div class="team-card">
+      <div class="team-photo">
+        <img src="website-manager.jpeg" alt="Habib Ullah Rahat">
+      </div>
+      <div class="team-info">
+        <span class="team-role">WEBSITE BUILDER &amp; MANAGER</span>
+        <h3>Habib Ullah Rahat</h3>
+        <p>Built and manages the Orvexan online storefront, user experience, and digital operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
   <footer class="site-footer">
     <div class="footer-container">
       <div class="footer-col">

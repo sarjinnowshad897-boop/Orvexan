@@ -4,8 +4,8 @@
     <title>Orvexan Fashion</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* Reset default spacing */
         * {
@@ -29,15 +29,17 @@
   width: 100%;
 }
 
-        /* Brand title on left */
         .brand-title {
-            font-family: Georgia, serif;
-            font-size: 18px;
-            letter-spacing: 3px;
-            font-weight: bold;
-            color: #222222;
-            text-decoration: none;
-        }
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #111111;
+      letter-spacing: -0.5px;
+      transform: scaleY(1.1);
+      display: inline-block;
+    }
 
         /* Navigation menu container */
         .nav-menu {
@@ -1217,6 +1219,183 @@ body.theme-light .collection-card {
   line-height: 1.65;
   opacity: 0.85;
 }
+/* === ADD TO CART BUTTON STYLING (HIGH CONTRAST ON DARK PORTAL) === */
+#portal-add-to-cart-btn.portal-cart-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 18px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  background-color: rgba(230, 194, 128, 0.1) !important;
+  color: #e6c280 !important;
+  border: 1.5px solid #e6c280 !important;
+  border-radius: 6px;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+#portal-add-to-cart-btn.portal-cart-btn:hover {
+  background-color: rgba(230, 194, 128, 0.24) !important;
+  color: #ffffff !important;
+  border-color: #f0d296 !important;
+}
+
+#portal-add-to-cart-btn.portal-cart-btn:active {
+  transform: scale(0.99);
+}
+/* === EDITORIAL MODEL HERO (LEFT COPY / RIGHT MODEL) === */
+.hero-editorial {
+  width: 100%;
+  padding: 28px 24px 44px;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+.hero-editorial-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.hero-copy {
+  text-align: left;
+}
+
+.hero-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9e7b3c;
+  margin-bottom: 12px;
+}
+
+.hero-copy h1 {
+  font-size: clamp(34px, 4.5vw, 56px);
+  line-height: 1.08;
+  font-weight: 600;
+  margin: 0 0 16px;
+  color: #111111;
+}
+
+.hero-copy p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #555555;
+  max-width: 440px;
+  margin: 0 0 26px;
+}
+
+.hero-cta-btn {
+  display: inline-block;
+  padding: 13px 26px;
+  background-color: #111111;
+  color: #f4f2ec;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-cta-btn:hover {
+  background-color: #e6c280;
+  color: #111111;
+}
+
+.hero-visual {
+  width: 100%;
+  max-width: 460px;
+  justify-self: start;
+  aspect-ratio: 4 / 4.6;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* Day vs. Dark Theme Image Toggle */
+.hero-img-day {
+  display: block;
+}
+
+.hero-img-dark {
+  display: none;
+}
+
+body.theme-dark .hero-img-day,
+body[data-theme="dark"] .hero-img-day {
+  display: none;
+}
+
+body.theme-dark .hero-img-dark,
+body[data-theme="dark"] .hero-img-dark {
+  display: block;
+}
+
+/* Dark Theme Typography & Button */
+body.theme-dark .hero-editorial,
+body[data-theme="dark"] .hero-editorial {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .hero-copy h1,
+body[data-theme="dark"] .hero-copy h1 {
+  color: #f4f2ec;
+}
+
+body.theme-dark .hero-copy p,
+body[data-theme="dark"] .hero-copy p {
+  color: #a8a8a8;
+}
+
+body.theme-dark .hero-cta-btn,
+body[data-theme="dark"] .hero-cta-btn {
+  background-color: #e6c280;
+  color: #111111;
+}
+
+/* Mobile Responsive Stack */
+@media (max-width: 768px) {
+  .hero-editorial {
+    padding: 20px 18px 34px;
+  }
+
+  .hero-editorial-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-copy p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-visual {
+    max-width: 100%;
+    aspect-ratio: 4 / 4.3;
+    justify-self: center;
+  }
+}
     </style>
 </head>
 <body>
@@ -1227,7 +1406,6 @@ body.theme-light .collection-card {
   <!-- Brand title + beside tag -->
   <div class="brand-lockup-inline">
     <a href="#" class="brand-title">ORVEXAN</a>
-    <span class="brand-beside-text">FASHION</span>
   </div>
 
   <!-- Keep existing auth elements in DOM (hidden in top bar) so auth scripts stay compatible -->
@@ -1261,6 +1439,9 @@ body.theme-light .collection-card {
           <span id="drawer-auth-label">Sign Up / Log In</span>
         </button>
       </li>
+      <a href="cart.html" class="drawer-action-item" id="drawer-cart-link">
+       Cart (<span id="drawer-cart-count">0</span>)
+      </a>
       <li>
         <a href="about.html" class="drawer-action-item" onclick="closeNavDrawer()">
           <span>About Us</span>
@@ -1271,13 +1452,19 @@ body.theme-light .collection-card {
   </aside>
 
 <!-- HERO SECTION (CENTERED TEXT ONLY) -->
-<section class="home-section" id="home">
-  <div class="hero-text-center">
-    <p class="hero-kicker">&mdash; MODERN CLASSIC ESSENTIALS &mdash;</p>
-    <h1 class="hero-redefining-title">Redefining Everyday Luxury.</h1>
-    <p class="hero-redefining-copy">
-      Premium hoodies, tailored polo shirts, and signature boxy-fit silhouettes. Crafted for those who value refined minimalism and modern streetwear elegance.
-    </p>
+<section class="hero-editorial">
+  <div class="hero-editorial-inner">
+    <div class="hero-visual">
+      <img src="orvexan-model.jpeg" alt="Orvexan Model" class="hero-img-day">
+      <img src="orvexan-model-black.jpeg" alt="Orvexan Model Dark" class="hero-img-dark">
+    </div>
+
+    <div class="hero-copy">
+      <span class="hero-kicker">NEW SEASON &bull; 2026</span>
+      <h1>Redefining Everyday Luxury.</h1>
+      <p>Elevated streetwear essentials crafted for clean silhouettes, heavy comfort, and daily wear.</p>
+      <a href="#products-section" class="hero-cta-btn">EXPLORE COLLECTION</a>
+    </div>
   </div>
 </section>
     <!-- BRAND ANNOUNCEMENT TICKER -->
@@ -1511,6 +1698,7 @@ body.theme-light .collection-card {
     </div>
   </div>
 </div>
+
 <!-- Firebase App & Auth SDKs -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1754,6 +1942,67 @@ function submitAuthForm() {
       applyUserToHeader(saved);
     }
   });
+  function syncCartUserAndBadge(user) {
+  if (user) {
+    localStorage.setItem("orvexan_active_uid", user.uid);
+    localStorage.setItem("orvexan_active_email", user.email || user.displayName || "Member");
+    const items = JSON.parse(localStorage.getItem(`orvexan_cart_${user.uid}`) || "[]");
+    const totalQty = items.reduce((sum, item) => sum + (item.qty || 1), 0);
+    const badge = document.getElementById("drawer-cart-count");
+    if (badge) badge.textContent = totalQty;
+  } else {
+    localStorage.removeItem("orvexan_active_uid");
+    localStorage.removeItem("orvexan_active_email");
+    const badge = document.getElementById("drawer-cart-count");
+    if (badge) badge.textContent = "0";
+  }
+}
+
+function addCurrentPortalItemToCart() {
+  const user = (typeof firebase !== "undefined" && firebase.auth) ? firebase.auth().currentUser : null;
+  if (!user) {
+    if (typeof openAuthModal === "function") openAuthModal();
+    if (typeof switchAuthTab === "function") switchAuthTab("signup");
+    return;
+  }
+
+const titleEl = document.getElementById("portal-title");
+    const priceEl = document.getElementById("portal-price");
+    const imgEl = document.getElementById("portal-image") || document.querySelector("#product-portal img, .product-portal img, .portal-image-box img");
+    const activeSizeEl = document.querySelector(".size-pill.active");
+    const activeColorEl = document.querySelector(".color-swatch.active, .color-pill.active");
+
+    const title = titleEl ? titleEl.textContent.trim() : "Orvexan Piece";
+    const unitPrice = parseInt((priceEl ? priceEl.textContent : "0").replace(/[^\d]/g, ""), 10) || 0;
+    const image = imgEl ? imgEl.getAttribute("src") : "";
+    const size = activeSizeEl ? activeSizeEl.textContent.trim() : "Standard";
+    const color = activeColorEl ? (activeColorEl.getAttribute("data-color") || activeColorEl.textContent.trim()) : "";
+  const key = `orvexan_cart_${user.uid}`;
+  const cart = JSON.parse(localStorage.getItem(key) || "[]");
+  const existing = cart.findIndex(
+    item => item.title === title && item.size === size && item.color === color && item.unitPrice === unitPrice
+  );
+
+  if (existing > -1) {
+    cart[existing].qty += 1;
+  } else {
+    cart.push({ title, unitPrice, size, color, image, qty: 1 });
+  }
+
+  localStorage.setItem(key, JSON.stringify(cart));
+  syncCartUserAndBadge(user);
+
+  const btn = document.getElementById("portal-add-to-cart-btn");
+  if (btn) {
+    const prev = btn.textContent;
+    btn.textContent = "Saved to Cart ✓";
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  }
+}
+
+if (typeof firebase !== "undefined" && firebase.auth) {
+  firebase.auth().onAuthStateChanged(user => syncCartUserAndBadge(user));
+}
 </script>
 
 <!-- Dedicated Product Portal Page -->
@@ -1826,7 +2075,9 @@ function submitAuthForm() {
               <span id="portal-total-text">0 BDT</span>
             </div>
           </div>
-
+<button type="button" id="portal-add-to-cart-btn" class="portal-cart-btn" onclick="addCurrentPortalItemToCart()">
+  + Add to Cart
+</button>
           <button type="submit" class="portal-submit-btn">CONFIRM ORDER</button>
         </form>
       </div>
@@ -2277,6 +2528,11 @@ function handleDrawerAuthClick() {
   if (savedTheme === "dark") document.body.classList.add("theme-dark");
   if (savedTheme === "light") document.body.classList.add("theme-light");
 })();
+const savedTheme = localStorage.getItem("orvexan_theme") || "cream";
+const activeTheme = (savedTheme === "pure-white" || savedTheme === "white") ? "cream" : savedTheme;
+
+document.body.classList.remove("theme-pure-white", "theme-white");
+document.body.dataset.theme = activeTheme;
 </script>
 </body>
 </html>
