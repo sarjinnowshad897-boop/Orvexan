@@ -1395,6 +1395,62 @@ body[data-theme="dark"] .hero-cta-btn {
     aspect-ratio: 4 / 4.3;
     justify-self: center;
   }
+} 
+/* === CARD STATUS BADGES (SOLD OUT & NEW DROP) === */
+.card-image-box {
+  position: relative;
+  overflow: hidden;
+}
+
+.sold-out-badge,
+.new-drop-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.new-drop-badge {
+  background-color: #111111;
+  color: #e6c280;
+  border: 1px solid rgba(230, 194, 128, 0.45);
+}
+
+.sold-out-badge {
+  background-color: rgba(17, 17, 17, 0.88);
+  color: #f4f2ec;
+  border: 1px solid rgba(244, 242, 236, 0.25);
+}
+
+/* Muted look for sold-out card without changing card dimensions */
+.collection-card:has(.sold-out-badge) .card-image-box img {
+  opacity: 0.6;
+  filter: grayscale(65%);
+}
+
+.collection-card:has(.sold-out-badge) .order-card-btn {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Keep all cards equal width inside the grid */
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.collection-card {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
 }
     </style>
 </head>
@@ -1601,15 +1657,27 @@ body[data-theme="dark"] .hero-cta-btn {
 <!-- Charcoal Collared Jacket (850 BDT) -->
     <div class="collection-card" data-category="outerwear" onclick="openProductPortal('charcoaljacket')">
       <div class="card-image-box">
-        <span class="new-drop-badge">New Drop</span>
+        <span class="sold-out-badge">Sold Out</span>
         <img src="charcoal-zip-jacket.jpeg" alt="Charcoal Collared Jacket">
       </div>
       <h3>Charcoal Collared Jacket</h3>
-      <p class="product-price">850 BDT</p>
+      <p class="product-price">850 BDT &bull; Sold Out</p>
+      <p class="product-sizes">Sizes: M, L, XL</p>
+      <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
+    </div>
+        <!-- 8. Ferrari F1 Jacket -->
+    <div class="collection-card" data-category="outerwear" onclick="openProductPortal('otwzhoodie')">
+      <div class="card-image-box">
+        <span class="new-drop-badge">New Drop</span>
+        <img src="obsidian-two-way-zip-hoodie.jpeg" alt="Obsidian Two way Zip Hoodie">
+      </div>
+      <h3>Obsidian Two-way Zip Hoodie</h3>
+      <p class="product-price">1100 BDT</p>
       <p class="product-sizes">Sizes: M, L, XL</p>
       <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
     </div>
   </div>
+  
 </section>
 
 <!-- FOOTER SECTION -->
@@ -1964,6 +2032,10 @@ function addCurrentPortalItemToCart() {
     if (typeof openAuthModal === "function") openAuthModal();
     if (typeof switchAuthTab === "function") switchAuthTab("signup");
     return;
+    if (title.toLowerCase().includes("charcoal collared jacket")) {
+  alert("Sorry, the Charcoal Collared Jacket is currently sold out.");
+  return;
+}
   }
 
 const titleEl = document.getElementById("portal-title");
@@ -2180,6 +2252,13 @@ darksnaphoodie: {
     image: "charcoal-zip-jacket.jpeg",
     description: "Structured charcoal collared zip jacket available in sizes M, L, and XL."
   },
+  otwzhoodie: {
+    name: "Obsidian Two Way Zip Hoodie",
+    Price: 1100,
+    sizes:["M", "L", "XL"],
+    image: "obsidian-two-way-zip-hoodie.jpeg"
+    
+  }
 };
 
 let activeProduct = null;
@@ -2351,6 +2430,10 @@ async function submitPortalOrder(event) {
   const form = event.target;
   const submitBtn = form.querySelector('button[type="submit"]');
   const originalBtnText = submitBtn ? submitBtn.innerText : "CONFIRM ORDER";
+  if (title.toLowerCase().includes("charcoal collared jacket")) {
+  alert("Sorry, the Charcoal Collared Jacket is currently sold out.");
+  return;
+}
 
   const productTitle =
     document.getElementById("portal-title")?.innerText?.trim() ||
