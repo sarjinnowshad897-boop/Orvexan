@@ -1619,29 +1619,7 @@ body[data-theme="dark"] .hero-cta-btn {
       <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
     </div>
 
-    <!-- 8. Ferrari F1 Jacket -->
-    <div class="collection-card" data-category="outerwear" onclick="openProductPortal('ferrarif1')">
-      <div class="card-image-box">
-        <span class="sold-out-badge">Sold Out</span>
-        <img src="ferrari-f1-jacket.jpeg" alt="Ferrari F1 Jacket">
-      </div>
-      <h3>Ferrari F1 Jacket</h3>
-      <p class="product-price">1400 BDT &bull; Sold Out</p>
-      <p class="product-sizes">Sizes: M, L, XL</p>
-      <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
-    </div>
 
-    <!-- 9. Quarter-Zip Pullover Sweatshirt -->
-    <div class="collection-card" data-category="outerwear" onclick="openProductPortal('quarterzip')">
-      <div class="card-image-box">
-        <span class="sold-out-badge">Sold Out</span>
-        <img src="quarter-zip-pullover-sweatshirt.jpeg" alt="Quarter-Zip Pullover Sweatshirt">
-      </div>
-      <h3>Quarter-Zip Pullover Sweatshirt</h3>
-      <p class="product-price">550 BDT &bull; Sold Out</p>
-      <p class="product-sizes">Sizes: M, L, XL</p>
-      <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
-    </div>
 
     <!-- 10. Dark Snap Buttons Hoodie -->
     <div class="collection-card" data-category="outerwear" onclick="openProductPortal('darksnaphoodie')">
@@ -1654,7 +1632,27 @@ body[data-theme="dark"] .hero-cta-btn {
       <p class="product-sizes">Sizes: M, L, XL &middot; 11 Colors &middot; +Sticker 750 BDT</p>
       <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
     </div>
-<!-- 11. Charcoal Collared Jacket (850 BDT) -->
+        <!-- 12. Obsidian Two-way Zip Hoodie -->
+    <div class="collection-card" data-category="outerwear" onclick="openProductPortal('otwzhoodie')">
+      <div class="card-image-box">
+        <img src="obsidian-two-way-zip-hoodie.jpeg" alt="Obsidian Two Way Zip Hoodie">
+      </div>
+      <h3>Obsidian Two Way Zip Hoodie</h3>
+      <p class="product-price">1100 BDT</p>
+      <p class="product-sizes">Sizes: M, L, XL</p>
+      <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
+    </div>
+        <!-- 13. Premium Boxy Pattern Leather Jacket -->
+    <div class="collection-card" data-category="outerwear" onclick="openProductPortal('pbpljacket')">
+      <div class="card-image-box">
+        <img src="premium-boxy-pattern-leather-jacket.jpeg" alt="Premium Boxy Pattern Leather Jacket">
+      </div>
+      <h3>Premium Boxy Pattern Leather Jacket</h3>
+      <p class="product-price">2500 BDT</p>
+      <p class="product-sizes">Sizes: M, L, XL</p>
+      <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
+    </div>
+    <!-- 11. Charcoal Collared Jacket (850 BDT) -->
     <div class="collection-card" data-category="outerwear" onclick="openProductPortal('charcoaljacket')">
       <div class="card-image-box">
         <span class="sold-out-badge">Sold Out</span>
@@ -1665,17 +1663,31 @@ body[data-theme="dark"] .hero-cta-btn {
       <p class="product-sizes">Sizes: M, L, XL</p>
       <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
     </div>
-        <!-- 12. Obsidian Two-way Zip Hoodie -->
-    <div class="collection-card" data-category="outerwear" onclick="openProductPortal('otwzhoodie')">
+        <!-- 9. Quarter-Zip Pullover Sweatshirt -->
+    <div class="collection-card" data-category="outerwear" onclick="openProductPortal('quarterzip')">
       <div class="card-image-box">
-        <span class="new-drop-badge">New Drop</span>
-        <img src="obsidian-two-way-zip-hoodie.jpeg" alt="Obsidian Two way Zip Hoodie">
+        <span class="sold-out-badge">Sold Out</span>
+        <img src="quarter-zip-pullover-sweatshirt.jpeg" alt="Quarter-Zip Pullover Sweatshirt">
       </div>
-      <h3>Obsidian Two-way Zip Hoodie</h3>
-      <p class="product-price">1100 BDT</p>
+      <h3>Quarter-Zip Pullover Sweatshirt</h3>
+      <p class="product-price">550 BDT &bull; Sold Out</p>
       <p class="product-sizes">Sizes: M, L, XL</p>
       <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
     </div>
+    <!-- 8. Ferrari F1 Jacket -->
+    <div class="collection-card" data-category="outerwear" onclick="openProductPortal('ferrarif1')">
+      <div class="card-image-box">
+        <span class="sold-out-badge">Sold Out</span>
+        <img src="ferrari-f1-jacket.jpeg" alt="Ferrari F1 Jacket">
+      </div>
+      <h3>Ferrari F1 Jacket</h3>
+      <p class="product-price">1400 BDT &bull; Sold Out</p>
+      <p class="product-sizes">Sizes: M, L, XL</p>
+      <a href="javascript:void(0)" class="order-card-btn">Order Now &rarr;</a>
+    </div>
+
+
+
   </div>
   
 </section>
@@ -2254,10 +2266,15 @@ darksnaphoodie: {
   },
   otwzhoodie: {
     name: "Obsidian Two Way Zip Hoodie",
-    Price: 1100,
-    sizes:["M", "L", "XL"],
+    price: 1100,
+    sizes: ["M","L","XL"],
     image: "obsidian-two-way-zip-hoodie.jpeg"
-    
+  },
+  pbpljacket: {
+    name: "Premium Boxy Pattern Leather Jacket",
+    price: 2500,
+    sizes:["M", "L", "XL"],
+    image: "premium-boxy-pattern-leather-jacket.jpeg"
   }
 };
 
